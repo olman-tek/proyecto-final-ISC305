@@ -1,7 +1,23 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\LoginController;
 
-Route::get('/', function () {
-    return view('welcome');
+Route::get('/login', [LoginController::class, 'showLogin'])
+    ->name('login')
+    ->middleware('guest');
+
+Route::post('/login', [LoginController::class, 'login'])
+    ->middleware(['guest', 'throttle:6,1']);
+
+Route::post('/logout', [LoginController::class, 'logout'])
+    ->name('logout')
+    ->middleware('auth');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/', function () {
+        return view('inicio');
+    })->name('inicio');
+
+    // Aquí se agregarán las rutas de los módulos
 });
