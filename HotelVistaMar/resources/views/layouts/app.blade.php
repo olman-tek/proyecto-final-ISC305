@@ -16,6 +16,7 @@
             <div class="collapse navbar-collapse" id="menu">
                 <ul class="navbar-nav me-auto">
                     <li class="nav-item"><a class="nav-link" href="{{ route('inicio') }}">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('habitaciones.index') }}">Habitaciones</a></li>
                 </ul>
                 <span class="navbar-text me-3">{{ auth()->user()->name }}</span>
                 <form method="POST" action="{{ route('logout') }}">

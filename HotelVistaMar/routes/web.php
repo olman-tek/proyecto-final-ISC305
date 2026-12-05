@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\HabitacionController;
 
 Route::get('/login', [LoginController::class, 'showLogin'])
     ->name('login')
@@ -19,5 +20,6 @@ Route::middleware('auth')->group(function () {
         return view('inicio');
     })->name('inicio');
 
-    // Aquí se agregarán las rutas de los módulos
+Route::get('/habitaciones', [HabitacionController::class, 'index'])
+    ->name('habitaciones.index');
 });

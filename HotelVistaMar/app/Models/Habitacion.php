@@ -8,6 +8,10 @@ class Habitacion extends Model
 {
     protected $table = 'habitaciones';
 
+    public const TIPOS = ['Sencilla', 'Doble', 'Junior Suite', 'Familiar', 'Suite'];
+
+    public const ESTADOS = ['Disponible', 'Reservada', 'Ocupada', 'Mantenimiento'];
+
     protected $fillable = [
         'numero',
         'tipo',
