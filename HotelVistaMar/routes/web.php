@@ -22,4 +22,10 @@ Route::middleware('auth')->group(function () {
 
 Route::get('/habitaciones', [HabitacionController::class, 'index'])
     ->name('habitaciones.index');
+
+Route::resource('habitaciones', HabitacionController::class)
+    ->parameters(['habitaciones' => 'habitacion'])
+    ->only(['index', 'create', 'store']);
+
+    
 });

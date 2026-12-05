@@ -5,6 +5,7 @@
 @section('contenido')
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h1 class="h3 mb-0">Habitaciones</h1>
+        <a href="{{ route('habitaciones.create') }}" class="btn btn-primary">Nueva habitación</a>
     </div>
 
     <form method="GET" action="{{ route('habitaciones.index') }}" class="card card-body mb-3">
