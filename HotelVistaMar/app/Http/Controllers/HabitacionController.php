@@ -60,6 +60,13 @@ class HabitacionController extends Controller
             ->with('exito', 'Habitación creada correctamente.');
     }
 
+    public function show(Habitacion $habitacion)
+    {
+        return view('habitaciones.show', [
+            'habitacion' => $habitacion,
+        ]);
+    }
+
     private function reglas(?Habitacion $habitacion = null): array
     {
         return [
@@ -98,4 +105,6 @@ class HabitacionController extends Controller
             'hora_checkin_estandar.date_format' => 'La hora debe tener el formato HH:MM.',
         ];
     }
+
+    
 }

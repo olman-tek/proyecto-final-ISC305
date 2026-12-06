@@ -47,6 +47,7 @@
                         <th>Capacidad</th>
                         <th>Precio por noche</th>
                         <th>Estado</th>
+                        <th class="text-end">Acciones</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -60,6 +61,9 @@
                                 <span class="badge text-bg-{{ $h->estado === 'Disponible' ? 'success' : 'secondary' }}">
                                     {{ $h->estado }}
                                 </span>
+                            </td>
+                            <td class="text-end">
+                                <a href="{{ route('habitaciones.show', $h) }}" class="btn btn-sm btn-outline-primary">Ver</a>
                             </td>
                         </tr>
                     @empty
