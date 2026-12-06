@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\HabitacionController;
+use App\Http\Controllers\ClienteController;
 
 Route::get('/login', [LoginController::class, 'showLogin'])
     ->name('login')
@@ -19,7 +20,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/', function () {
         return view('inicio');
     })->name('inicio');
-
+    Route::resource('clientes', ClienteController::class);
     Route::resource('habitaciones', HabitacionController::class)
         ->parameters(['habitaciones' => 'habitacion']);
 });
