@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\HabitacionRequest;
 use App\Models\Habitacion;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 
 class HabitacionController extends Controller
 {
@@ -32,7 +32,7 @@ class HabitacionController extends Controller
         ]);
     }
 
-        public function create()
+    public function create()
     {
         $habitacion = new Habitacion([
             'estado' => 'Disponible',
@@ -46,14 +46,9 @@ class HabitacionController extends Controller
         ]);
     }
 
-    public function store(Request $request)
+    public function store(HabitacionRequest $request)
     {
-        $datos = $request->validate(
-            $this->reglas(),
-            $this->mensajes()
-        );
-
-        Habitacion::create($datos);
+        Habitacion::create($request->validated());
 
         return redirect()
             ->route('habitaciones.index')
@@ -66,6 +61,7 @@ class HabitacionController extends Controller
             'habitacion' => $habitacion,
         ]);
     }
+
     public function edit(Habitacion $habitacion)
     {
         return view('habitaciones.edit', [
@@ -75,14 +71,9 @@ class HabitacionController extends Controller
         ]);
     }
 
-    public function update(Request $request, Habitacion $habitacion)
+    public function update(HabitacionRequest $request, Habitacion $habitacion)
     {
-        $datos = $request->validate(
-            $this->reglas($habitacion),
-            $this->mensajes()
-        );
-
-        $habitacion->update($datos);
+        $habitacion->update($request->validated());
 
         return redirect()
             ->route('habitaciones.index')
@@ -91,7 +82,7 @@ class HabitacionController extends Controller
 
     public function destroy(Habitacion $habitacion)
     {
-        if (in_array($habitacion->estado, ['Reservada', 'Ocupada'])) {
+        if (! $habitacion->puedeEliminarse()) {
             return redirect()
                 ->route('habitaciones.index')
                 ->with('error', 'No se puede eliminar la habitación ' . $habitacion->numero
@@ -104,45 +95,4 @@ class HabitacionController extends Controller
             ->route('habitaciones.index')
             ->with('exito', 'Habitación eliminada correctamente.');
     }
-
-    private function reglas(?Habitacion $habitacion = null): array
-    {
-        return [
-            'numero' => [
-                'required', 'string', 'max:10',
-                Rule::unique('habitaciones', 'numero')->ignore($habitacion),
-            ],
-            'tipo' => ['required', Rule::in(Habitacion::TIPOS)],
-            'capacidad' => ['required', 'integer', 'min:1', 'max:20'],
-            'descripcion' => ['nullable', 'string', 'max:255'],
-            'precio_noche' => ['required', 'numeric', 'min:0.01', 'max:99999999.99'],
-            'estado' => ['required', Rule::in(Habitacion::ESTADOS)],
-            'hora_checkin_estandar' => ['required', 'date_format:H:i'],
-        ];
-    }
-
-    private function mensajes(): array
-    {
-        return [
-            'numero.required' => 'El número de habitación es obligatorio.',
-            'numero.max' => 'El número no puede tener más de 10 caracteres.',
-            'numero.unique' => 'Ya existe una habitación con ese número.',
-            'tipo.required' => 'Seleccioná el tipo de habitación.',
-            'tipo.in' => 'El tipo seleccionado no es válido.',
-            'capacidad.required' => 'La capacidad es obligatoria.',
-            'capacidad.integer' => 'La capacidad debe ser un número entero.',
-            'capacidad.min' => 'La capacidad mínima es 1 persona.',
-            'capacidad.max' => 'La capacidad máxima es 20 personas.',
-            'descripcion.max' => 'La descripción no puede superar los 255 caracteres.',
-            'precio_noche.required' => 'El precio por noche es obligatorio.',
-            'precio_noche.numeric' => 'El precio debe ser un número.',
-            'precio_noche.min' => 'El precio debe ser mayor que cero.',
-            'estado.required' => 'Seleccioná el estado de la habitación.',
-            'estado.in' => 'El estado seleccionado no es válido.',
-            'hora_checkin_estandar.required' => 'La hora de check-in es obligatoria.',
-            'hora_checkin_estandar.date_format' => 'La hora debe tener el formato HH:MM.',
-        ];
-    }
-
-    
 }

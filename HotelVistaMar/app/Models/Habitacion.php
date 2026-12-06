@@ -21,4 +21,9 @@ class Habitacion extends Model
         'estado',
         'hora_checkin_estandar',
     ];
+    
+    public function puedeEliminarse(): bool
+    {
+        return ! in_array($this->estado, ['Reservada', 'Ocupada']);
+    }
 }
