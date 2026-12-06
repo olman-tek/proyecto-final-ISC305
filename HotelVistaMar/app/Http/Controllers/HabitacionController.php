@@ -89,6 +89,22 @@ class HabitacionController extends Controller
             ->with('exito', 'Habitación actualizada correctamente.');
     }
 
+    public function destroy(Habitacion $habitacion)
+    {
+        if (in_array($habitacion->estado, ['Reservada', 'Ocupada'])) {
+            return redirect()
+                ->route('habitaciones.index')
+                ->with('error', 'No se puede eliminar la habitación ' . $habitacion->numero
+                    . ' porque está ' . strtolower($habitacion->estado) . '.');
+        }
+
+        $habitacion->delete();
+
+        return redirect()
+            ->route('habitaciones.index')
+            ->with('exito', 'Habitación eliminada correctamente.');
+    }
+
     private function reglas(?Habitacion $habitacion = null): array
     {
         return [

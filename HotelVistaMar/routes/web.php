@@ -20,10 +20,6 @@ Route::middleware('auth')->group(function () {
         return view('inicio');
     })->name('inicio');
 
-Route::get('/habitaciones', [HabitacionController::class, 'index'])
-    ->name('habitaciones.index');
-
-Route::resource('habitaciones', HabitacionController::class)
-    ->parameters(['habitaciones' => 'habitacion'])
-    ->only(['index', 'create', 'store', 'show', 'edit', 'update']);
+    Route::resource('habitaciones', HabitacionController::class)
+        ->parameters(['habitaciones' => 'habitacion']);
 });
