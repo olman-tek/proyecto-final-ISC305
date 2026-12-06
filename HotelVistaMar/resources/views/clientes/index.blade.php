@@ -20,6 +20,7 @@
                         <th>RTN</th>
                         <th>Teléfono</th>
                         <th>Correo</th>
+                        <th class="text-end">Acciones</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -30,6 +31,9 @@
                             <td>{{ $c->rtn ?: '—' }}</td>
                             <td>{{ $c->telefono ?: '—' }}</td>
                             <td>{{ $c->correo ?: '—' }}</td>
+                            <td class="text-end">
+                                <a href="{{ route('clientes.edit', $c) }}" class="btn btn-sm btn-outline-warning">Editar</a>
+                            </td>
                         </tr>
                     @empty
                         <tr>

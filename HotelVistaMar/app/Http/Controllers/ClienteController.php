@@ -50,4 +50,20 @@ class ClienteController extends Controller
             ->route('clientes.index')
             ->with('exito', 'Cliente creado correctamente.');
     }
+    
+    public function edit(Cliente $cliente)
+    {
+        return view('clientes.edit', [
+            'cliente' => $cliente,
+        ]);
+    }
+
+    public function update(ClienteRequest $request, Cliente $cliente)
+    {
+        $cliente->update($request->validated());
+
+        return redirect()
+            ->route('clientes.index')
+            ->with('exito', 'Cliente actualizado correctamente.');
+    }
 }
