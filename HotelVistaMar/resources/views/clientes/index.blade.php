@@ -33,6 +33,10 @@
                             <td>{{ $c->correo ?: '—' }}</td>
                             <td class="text-end">
                                 <a href="{{ route('clientes.edit', $c) }}" class="btn btn-sm btn-outline-warning">Editar</a>
+                                <button type="button" class="btn btn-sm btn-outline-danger"
+                                        data-bs-toggle="modal" data-bs-target="#modalEliminar"
+                                        data-action="{{ route('clientes.destroy', $c) }}"
+                                        data-nombre="{{ $c->nombre }} {{ $c->apellido }}">Eliminar</button>
                             </td>
                         </tr>
                     @empty
@@ -50,4 +54,5 @@
     <div class="mt-3">
         {{ $clientes->links() }}
     </div>
+    @include('clientes._modal_eliminar')
 @endsection

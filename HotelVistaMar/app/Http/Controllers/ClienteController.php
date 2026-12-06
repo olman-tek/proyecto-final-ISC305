@@ -50,7 +50,7 @@ class ClienteController extends Controller
             ->route('clientes.index')
             ->with('exito', 'Cliente creado correctamente.');
     }
-    
+
     public function edit(Cliente $cliente)
     {
         return view('clientes.edit', [
@@ -65,5 +65,21 @@ class ClienteController extends Controller
         return redirect()
             ->route('clientes.index')
             ->with('exito', 'Cliente actualizado correctamente.');
+    }
+
+        public function destroy(Cliente $cliente)
+    {
+        if (! $cliente->puedeEliminarse()) {
+            return redirect()
+                ->route('clientes.index')
+                ->with('error', 'No se puede eliminar a ' . $cliente->nombre . ' '
+                    . $cliente->apellido . ' porque tiene reservaciones registradas.');
+        }
+
+        $cliente->delete();
+
+        return redirect()
+            ->route('clientes.index')
+            ->with('exito', 'Cliente eliminado correctamente.');
     }
 }
