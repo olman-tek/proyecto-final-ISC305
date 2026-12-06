@@ -66,6 +66,28 @@ class HabitacionController extends Controller
             'habitacion' => $habitacion,
         ]);
     }
+    public function edit(Habitacion $habitacion)
+    {
+        return view('habitaciones.edit', [
+            'habitacion' => $habitacion,
+            'tipos' => Habitacion::TIPOS,
+            'estados' => Habitacion::ESTADOS,
+        ]);
+    }
+
+    public function update(Request $request, Habitacion $habitacion)
+    {
+        $datos = $request->validate(
+            $this->reglas($habitacion),
+            $this->mensajes()
+        );
+
+        $habitacion->update($datos);
+
+        return redirect()
+            ->route('habitaciones.index')
+            ->with('exito', 'Habitación actualizada correctamente.');
+    }
 
     private function reglas(?Habitacion $habitacion = null): array
     {

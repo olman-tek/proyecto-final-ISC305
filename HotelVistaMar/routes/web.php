@@ -25,9 +25,5 @@ Route::get('/habitaciones', [HabitacionController::class, 'index'])
 
 Route::resource('habitaciones', HabitacionController::class)
     ->parameters(['habitaciones' => 'habitacion'])
-    ->only(['index', 'create', 'store']);
-
-Route::resource('habitaciones', HabitacionController::class)
-    ->parameters(['habitaciones' => 'habitacion'])
-    ->only(['index', 'create', 'store', 'show']);
+    ->only(['index', 'create', 'store', 'show', 'edit', 'update']);
 });

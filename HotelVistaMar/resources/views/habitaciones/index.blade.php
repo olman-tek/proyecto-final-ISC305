@@ -64,6 +64,7 @@
                             </td>
                             <td class="text-end">
                                 <a href="{{ route('habitaciones.show', $h) }}" class="btn btn-sm btn-outline-primary">Ver</a>
+                                <a href="{{ route('habitaciones.edit', $h) }}" class="btn btn-sm btn-outline-warning">Editar</a>
                             </td>
                         </tr>
                     @empty
