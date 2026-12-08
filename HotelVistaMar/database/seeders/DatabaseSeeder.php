@@ -12,6 +12,7 @@ class DatabaseSeeder extends Seeder
             UsuarioSeeder::class,
             HabitacionSeeder::class,
             ClienteSeeder::class,
+            ServicioSeeder::class,
         ]);
     }
 }
