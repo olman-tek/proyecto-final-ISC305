@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\HabitacionController;
 use App\Http\Controllers\ClienteController;
+use App\Http\Controllers\ServicioController;
 
 Route::get('/login', [LoginController::class, 'showLogin'])
     ->name('login')
@@ -23,4 +24,5 @@ Route::middleware('auth')->group(function () {
     Route::resource('clientes', ClienteController::class);
     Route::resource('habitaciones', HabitacionController::class)
         ->parameters(['habitaciones' => 'habitacion']);
+    Route::resource('servicios', ServicioController::class);
 });
