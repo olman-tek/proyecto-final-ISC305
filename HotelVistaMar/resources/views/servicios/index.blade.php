@@ -5,6 +5,7 @@
 @section('contenido')
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h1 class="h3 mb-0">Servicios adicionales</h1>
+        <a href="{{ route('servicios.create') }}" class="btn btn-primary">Nuevo servicio</a>
     </div>
 
     @include('servicios._filtros')
@@ -16,6 +17,7 @@
                     <tr>
                         <th>Nombre</th>
                         <th>Precio</th>
+                        <th class="text-end">Acciones</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -23,6 +25,13 @@
                         <tr>
                             <td>{{ $s->nombre }}</td>
                             <td>L {{ number_format($s->precio, 2) }}</td>
+                            <td class="text-end">
+                                <a href="{{ route('servicios.edit', $s) }}" class="btn btn-sm btn-outline-warning">Editar</a>
+                                <button type="button" class="btn btn-sm btn-outline-danger"
+                                        data-bs-toggle="modal" data-bs-target="#modalEliminar"
+                                        data-action="{{ route('servicios.destroy', $s) }}"
+                                        data-nombre="{{ $s->nombre }}">Eliminar</button>
+                            </td>
                         </tr>
                     @empty
                         <tr>
