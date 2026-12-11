@@ -35,7 +35,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="2" class="text-center text-muted py-4">
+                            <td colspan="3" class="text-center text-muted py-4">
                                 No se encontraron servicios con esos criterios.
                             </td>
                         </tr>
@@ -48,4 +48,5 @@
     <div class="mt-3">
         {{ $servicios->links() }}
     </div>
+    @include('servicios._modal_eliminar')
 @endsection

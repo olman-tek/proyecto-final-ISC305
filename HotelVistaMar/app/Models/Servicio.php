@@ -13,8 +13,13 @@ class Servicio extends Model
         'precio',
     ];
 
-    public function puedeEliminarse(): bool
-    {
-        return true;
+    public function reservaciones() 
+    { 
+        return $this->belongsToMany(Reservacion::class, 'reservacion_servicio'); 
+    }
+    
+    public function puedeEliminarse(): bool 
+    { 
+        return ! $this->reservaciones()->exists(); 
     }
 }

@@ -17,8 +17,7 @@ class Cliente extends Model
         'correo',
     ];
 
-    public function puedeEliminarse(): bool
-    {
-        return true;
-    }
+    public function reservaciones() { return $this->hasMany(Reservacion::class); }
+    
+    public function puedeEliminarse(): bool { return ! $this->reservaciones()->exists(); }
 }

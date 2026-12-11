@@ -22,8 +22,12 @@ class Habitacion extends Model
         'hora_checkin_estandar',
     ];
     
+    public function reservaciones() { return $this->hasMany(Reservacion::class); }
+
     public function puedeEliminarse(): bool
     {
-        return ! in_array($this->estado, ['Reservada', 'Ocupada']);
+        return ! in_array($this->estado, ['Reservada', 'Ocupada'])
+            && ! $this->reservaciones()->exists();
     }
+
 }
