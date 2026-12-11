@@ -19,6 +19,7 @@
                     <li class="nav-item"><a class="nav-link" href="{{ route('habitaciones.index') }}">Habitaciones</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ route('clientes.index') }}">Clientes</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ route('servicios.index') }}">Servicios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('reservaciones.index') }}">Reservaciones</a></li>
                 </ul>
                 <span class="navbar-text me-3">{{ auth()->user()->name }}</span>
                 <form method="POST" action="{{ route('logout') }}">
