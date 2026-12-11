@@ -29,4 +29,12 @@ Route::middleware('auth')->group(function () {
     Route::resource('reservaciones', ReservacionController::class)
     ->only(['index', 'create', 'store', 'show'])
     ->parameters(['reservaciones' => 'reservacion']);
+    Route::resource('reservaciones', ReservacionController::class)
+    ->only(['index', 'create', 'store', 'show', 'destroy'])
+    ->parameters(['reservaciones' => 'reservacion']);
+
+    Route::patch('reservaciones/{reservacion}/cancelar', [ReservacionController::class, 'cancelar'])
+        ->name('reservaciones.cancelar');
+    Route::patch('reservaciones/{reservacion}/finalizar', [ReservacionController::class, 'finalizar'])
+        ->name('reservaciones.finalizar');
 });

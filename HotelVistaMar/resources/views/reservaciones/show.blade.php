@@ -38,6 +38,24 @@
         </div>
     </div>
 
+    {{-- NUEVO: botones de acción --}}
+    @if ($reservacion->estado === 'Activa')
+        <div class="d-flex gap-2 mb-3">
+            <button type="button" class="btn btn-success"
+                    data-bs-toggle="modal" data-bs-target="#modalAccion"
+                    data-action="{{ route('reservaciones.finalizar', $reservacion) }}"
+                    data-titulo="Finalizar reservación"
+                    data-mensaje="¿Confirmás el check-out de esta reservación? La habitación quedará disponible."
+                    data-boton="Sí, finalizar" data-clase="btn-success">Finalizar (check-out)</button>
+            <button type="button" class="btn btn-outline-danger"
+                    data-bs-toggle="modal" data-bs-target="#modalAccion"
+                    data-action="{{ route('reservaciones.cancelar', $reservacion) }}"
+                    data-titulo="Cancelar reservación"
+                    data-mensaje="¿Seguro que querés cancelar esta reservación? La habitación quedará disponible."
+                    data-boton="Sí, cancelar" data-clase="btn-danger">Cancelar reservación</button>
+        </div>
+    @endif
+
     <div class="card">
         <div class="table-responsive">
             <table class="table align-middle mb-0">
@@ -74,4 +92,35 @@
             </table>
         </div>
     </div>
+
+    {{-- NUEVO: modal reutilizable para finalizar y cancelar --}}
+    <div class="modal fade" id="modalAccion" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <form method="POST" id="formAccion" class="modal-content">
+                @csrf
+                @method('PATCH')
+                <div class="modal-header">
+                    <h5 class="modal-title" id="accionTitulo"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body" id="accionMensaje"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Volver</button>
+                    <button type="submit" class="btn" id="accionBoton"></button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('modalAccion').addEventListener('show.bs.modal', function (event) {
+            const b = event.relatedTarget;
+            document.getElementById('formAccion').action = b.dataset.action;
+            document.getElementById('accionTitulo').textContent = b.dataset.titulo;
+            document.getElementById('accionMensaje').textContent = b.dataset.mensaje;
+            const boton = document.getElementById('accionBoton');
+            boton.textContent = b.dataset.boton;
+            boton.className = 'btn ' + b.dataset.clase;
+        });
+    </script>
 @endsection

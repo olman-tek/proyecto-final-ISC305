@@ -71,4 +71,45 @@ class ReservacionController extends Controller
 
         return view('reservaciones.show', ['reservacion' => $reservacion]);
     }
+
+        public function cancelar(Reservacion $reservacion, ReservacionService $servicio)
+    {
+        try {
+            $servicio->cancelar($reservacion);
+        } catch (\DomainException $e) {
+            return back()->with('error', $e->getMessage());
+        }
+
+        return redirect()
+            ->route('reservaciones.show', $reservacion)
+            ->with('exito', 'Reservación cancelada. La habitación quedó disponible.');
+    }
+
+    public function finalizar(Reservacion $reservacion, ReservacionService $servicio)
+    {
+        try {
+            $servicio->finalizar($reservacion);
+        } catch (\DomainException $e) {
+            return back()->with('error', $e->getMessage());
+        }
+
+        return redirect()
+            ->route('reservaciones.show', $reservacion)
+            ->with('exito', 'Reservación finalizada. La habitación quedó disponible.');
+    }
+
+    public function destroy(Reservacion $reservacion)
+    {
+        if (! $reservacion->puedeEliminarse()) {
+            return redirect()
+                ->route('reservaciones.index')
+                ->with('error', 'Solo se pueden eliminar reservaciones canceladas.');
+        }
+
+        $reservacion->delete();
+
+        return redirect()
+            ->route('reservaciones.index')
+            ->with('exito', 'Reservación eliminada correctamente.');
+    }
 }

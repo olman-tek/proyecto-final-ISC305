@@ -66,6 +66,13 @@
                             </td>
                             <td class="text-end">
                                 <a href="{{ route('reservaciones.show', $r) }}" class="btn btn-sm btn-outline-primary">Ver</a>
+                                {{-- NUEVO: solo aparece si la reservación está cancelada --}}
+                                @if ($r->puedeEliminarse())
+                                    <button type="button" class="btn btn-sm btn-outline-danger"
+                                            data-bs-toggle="modal" data-bs-target="#modalEliminar"
+                                            data-action="{{ route('reservaciones.destroy', $r) }}"
+                                            data-numero="#{{ $r->id }}">Eliminar</button>
+                                @endif
                             </td>
                         </tr>
                     @empty
@@ -83,4 +90,34 @@
     <div class="mt-3">
         {{ $reservaciones->links() }}
     </div>
+
+    {{-- NUEVO: modal de confirmación para eliminar --}}
+    <div class="modal fade" id="modalEliminar" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <form method="POST" id="formEliminar" class="modal-content">
+                @csrf
+                @method('DELETE')
+                <div class="modal-header">
+                    <h5 class="modal-title">Eliminar reservación</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    ¿Seguro que querés eliminar la reservación <strong id="numeroEliminar"></strong>?
+                    Esta acción no se puede deshacer.
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('modalEliminar').addEventListener('show.bs.modal', function (event) {
+            const boton = event.relatedTarget;
+            document.getElementById('formEliminar').action = boton.dataset.action;
+            document.getElementById('numeroEliminar').textContent = boton.dataset.numero;
+        });
+    </script>
 @endsection
