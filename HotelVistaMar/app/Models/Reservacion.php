@@ -42,6 +42,11 @@ class Reservacion extends Model
 
     public function puedeEliminarse(): bool
     {
-        return $this->estado === 'Cancelada';
+        return $this->estado === 'Cancelada' && ! $this->facturas()->exists();
+    }
+
+    public function facturas() 
+    { 
+        return $this->hasMany(Factura::class); 
     }
 }
