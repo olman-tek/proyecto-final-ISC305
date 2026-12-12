@@ -14,6 +14,8 @@ class DatabaseSeeder extends Seeder
             ClienteSeeder::class,
             ServicioSeeder::class,
             ConfiguracionFiscalSeeder::class,
+            ReservacionSeeder::class,
+            FacturaSeeder::class,
         ]);
     }
 }
