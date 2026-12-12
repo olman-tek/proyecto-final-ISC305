@@ -25,49 +25,62 @@ class ReservacionService
                 throw new \DomainException('La habitación ' . $habitacion->numero . ' ya está reservada en esas fechas.');
             }
 
-            $noches = (int) Carbon::parse($datos['fecha_entrada'])
-                ->diffInDays(Carbon::parse($datos['fecha_salida']));
-            $totalAlojamiento = round($habitacion->precio_noche * $noches, 2);
-
-            // Servicios: llegan como [servicio_id => cantidad]
-            $cantidades = collect($datos['servicios'] ?? [])->filter(fn ($c) => (int) $c > 0);
-            $servicios = Servicio::whereIn('id', $cantidades->keys())->get();
-
-            if ($servicios->count() !== $cantidades->count()) {
-                throw new \DomainException('Alguno de los servicios seleccionados no existe.');
-            }
-
-            $pivote = [];
-            $totalServicios = 0;
-            foreach ($servicios as $s) {
-                $cantidad = (int) $cantidades[$s->id];
-                $subtotal = round($s->precio * $cantidad, 2);
-                $totalServicios += $subtotal;
-                $pivote[$s->id] = [
-                    'cantidad' => $cantidad,
-                    'precio_unitario' => $s->precio,
-                    'subtotal' => $subtotal,
-                ];
-            }
+            $c = $this->calcular($datos, $habitacion->precio_noche);
 
             $reservacion = Reservacion::create([
                 'cliente_id' => $datos['cliente_id'],
                 'habitacion_id' => $habitacion->id,
                 'fecha_entrada' => $datos['fecha_entrada'],
                 'fecha_salida' => $datos['fecha_salida'],
-                'noches' => $noches,
+                'noches' => $c['noches'],
                 'precio_noche' => $habitacion->precio_noche,
-                'total_alojamiento' => $totalAlojamiento,
-                'total_servicios' => $totalServicios,
-                'total' => $totalAlojamiento + $totalServicios,
+                'total_alojamiento' => $c['total_alojamiento'],
+                'total_servicios' => $c['total_servicios'],
+                'total' => $c['total'],
                 'estado' => 'Activa',
                 'observaciones' => $datos['observaciones'] ?? null,
             ]);
 
-            $reservacion->servicios()->attach($pivote);
+            $reservacion->servicios()->attach($c['pivote']);
             $habitacion->update(['estado' => 'Reservada']);
 
             return $reservacion;
+        });
+    }
+
+    public function actualizar(Reservacion $reservacion, array $datos): Reservacion
+    {
+        return DB::transaction(function () use ($reservacion, $datos) {
+            $actual = Reservacion::lockForUpdate()->with('servicios')->findOrFail($reservacion->id);
+
+            if (! $actual->puedeEditarse()) {
+                throw new \DomainException('Solo se pueden editar reservaciones activas sin factura vigente.');
+            }
+
+            $habitacion = Habitacion::lockForUpdate()->findOrFail($actual->habitacion_id);
+
+            // El traslape se revisa ignorando esta misma reservación.
+            if (Reservacion::hayTraslape($habitacion->id, $datos['fecha_entrada'], $datos['fecha_salida'], $actual->id)) {
+                throw new \DomainException('La habitación ' . $habitacion->numero . ' ya está reservada en esas fechas.');
+            }
+
+            // Conserva el precio por noche y los precios de los servicios ya contratados.
+            $c = $this->calcular($datos, $actual->precio_noche, $actual);
+
+            $actual->update([
+                'cliente_id' => $datos['cliente_id'],
+                'fecha_entrada' => $datos['fecha_entrada'],
+                'fecha_salida' => $datos['fecha_salida'],
+                'noches' => $c['noches'],
+                'total_alojamiento' => $c['total_alojamiento'],
+                'total_servicios' => $c['total_servicios'],
+                'total' => $c['total'],
+                'observaciones' => $datos['observaciones'] ?? null,
+            ]);
+
+            $actual->servicios()->sync($c['pivote']);
+
+            return $actual;
         });
     }
 
@@ -79,6 +92,45 @@ class ReservacionService
     public function finalizar(Reservacion $reservacion): Reservacion
     {
         return $this->cerrar($reservacion, 'Finalizada');
+    }
+
+    private function calcular(array $datos, $precioNoche, ?Reservacion $existente = null): array
+    {
+        $noches = (int) Carbon::parse($datos['fecha_entrada'])
+            ->diffInDays(Carbon::parse($datos['fecha_salida']));
+        $totalAlojamiento = round($precioNoche * $noches, 2);
+
+        // Servicios: llegan como [servicio_id => cantidad]
+        $cantidades = collect($datos['servicios'] ?? [])->filter(fn ($c) => (int) $c > 0);
+        $servicios = Servicio::whereIn('id', $cantidades->keys())->get();
+
+        if ($servicios->count() !== $cantidades->count()) {
+            throw new \DomainException('Alguno de los servicios seleccionados no existe.');
+        }
+
+        $previos = $existente ? $existente->servicios->keyBy('id') : collect();
+
+        $pivote = [];
+        $totalServicios = 0;
+        foreach ($servicios as $s) {
+            $cantidad = (int) $cantidades[$s->id];
+            $precio = $previos->has($s->id) ? $previos[$s->id]->pivot->precio_unitario : $s->precio;
+            $subtotal = round($precio * $cantidad, 2);
+            $totalServicios += $subtotal;
+            $pivote[$s->id] = [
+                'cantidad' => $cantidad,
+                'precio_unitario' => $precio,
+                'subtotal' => $subtotal,
+            ];
+        }
+
+        return [
+            'noches' => $noches,
+            'total_alojamiento' => $totalAlojamiento,
+            'total_servicios' => $totalServicios,
+            'total' => $totalAlojamiento + $totalServicios,
+            'pivote' => $pivote,
+        ];
     }
 
     private function cerrar(Reservacion $reservacion, string $estado): Reservacion

@@ -23,26 +23,24 @@ Route::middleware('auth')->group(function () {
     Route::get('/', function () {
         return view('inicio');
     })->name('inicio');
+
     Route::resource('clientes', ClienteController::class);
     Route::resource('habitaciones', HabitacionController::class)
         ->parameters(['habitaciones' => 'habitacion']);
     Route::resource('servicios', ServicioController::class);
-    Route::resource('reservaciones', ReservacionController::class)
-    ->only(['index', 'create', 'store', 'show'])
-    ->parameters(['reservaciones' => 'reservacion']);
-    Route::resource('reservaciones', ReservacionController::class)
-    ->only(['index', 'create', 'store', 'show', 'destroy'])
-    ->parameters(['reservaciones' => 'reservacion']);
 
+    Route::resource('reservaciones', ReservacionController::class)
+        ->only(['index', 'create', 'store', 'show', 'edit', 'update', 'destroy'])
+        ->parameters(['reservaciones' => 'reservacion']);
     Route::patch('reservaciones/{reservacion}/cancelar', [ReservacionController::class, 'cancelar'])
         ->name('reservaciones.cancelar');
     Route::patch('reservaciones/{reservacion}/finalizar', [ReservacionController::class, 'finalizar'])
         ->name('reservaciones.finalizar');
     Route::post('reservaciones/{reservacion}/facturar', [FacturaController::class, 'generar'])
-    ->name('reservaciones.facturar');
+        ->name('reservaciones.facturar');
 
     Route::resource('facturas', FacturaController::class)
-        ->only(['index', 'show', 'destroy']);
+        ->only(['index', 'show', 'edit', 'update', 'destroy']);
     Route::patch('facturas/{factura}/emitir', [FacturaController::class, 'emitir'])
         ->name('facturas.emitir');
     Route::patch('facturas/{factura}/anular', [FacturaController::class, 'anular'])

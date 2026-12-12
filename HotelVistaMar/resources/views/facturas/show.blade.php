@@ -18,6 +18,7 @@
     @if ($factura->puedeEmitirse() || $factura->puedeAnularse())
         <div class="d-flex gap-2 mb-3">
             @if ($factura->puedeEmitirse())
+                            <a href="{{ route('facturas.edit', $factura) }}" class="btn btn-warning">Editar datos</a>
                 <button type="button" class="btn btn-success"
                         data-bs-toggle="modal" data-bs-target="#modalAccion"
                         data-action="{{ route('facturas.emitir', $factura) }}"

@@ -38,9 +38,12 @@
         </div>
     </div>
 
-    {{-- NUEVO: botones de acción --}}
-    @if ($reservacion->estado === 'Activa')
-        <div class="d-flex gap-2 mb-3">
+    <div class="d-flex flex-wrap gap-2 mb-3">
+        @if ($reservacion->puedeEditarse())
+            <a href="{{ route('reservaciones.edit', $reservacion) }}" class="btn btn-warning">Editar</a>
+        @endif
+
+        @if ($reservacion->estado === 'Activa')
             <button type="button" class="btn btn-success"
                     data-bs-toggle="modal" data-bs-target="#modalAccion"
                     data-action="{{ route('reservaciones.finalizar', $reservacion) }}"
@@ -53,15 +56,15 @@
                     data-titulo="Cancelar reservación"
                     data-mensaje="¿Seguro que querés cancelar esta reservación? La habitación quedará disponible."
                     data-boton="Sí, cancelar" data-clase="btn-danger">Cancelar reservación</button>
-        </div>
-    @endif
+        @endif
 
-    @if ($reservacion->estado !== 'Cancelada')
-        <form method="POST" action="{{ route('reservaciones.facturar', $reservacion) }}" class="mb-3">
-            @csrf
-            <button type="submit" class="btn btn-outline-primary">Generar factura</button>
-        </form>
-    @endif
+        @if ($reservacion->estado !== 'Cancelada')
+            <form method="POST" action="{{ route('reservaciones.facturar', $reservacion) }}">
+                @csrf
+                <button type="submit" class="btn btn-outline-primary">Generar factura</button>
+            </form>
+        @endif
+    </div>
 
     <div class="card">
         <div class="table-responsive">
@@ -100,7 +103,6 @@
         </div>
     </div>
 
-    {{-- NUEVO: modal reutilizable para finalizar y cancelar --}}
     <div class="modal fade" id="modalAccion" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <form method="POST" id="formAccion" class="modal-content">

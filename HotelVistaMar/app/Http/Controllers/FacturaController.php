@@ -7,6 +7,7 @@ use App\Models\Factura;
 use App\Models\Reservacion;
 use App\Services\FacturaService;
 use Illuminate\Http\Request;
+use App\Http\Requests\FacturaRequest;
 
 class FacturaController extends Controller
 {
@@ -46,6 +47,32 @@ class FacturaController extends Controller
             'factura' => $factura,
             'config' => ConfiguracionFiscal::first(),
         ]);
+    }
+
+    public function edit(Factura $factura)
+    {
+        if (! $factura->puedeEditarse()) {
+            return redirect()
+                ->route('facturas.show', $factura)
+                ->with('error', 'Solo se pueden editar facturas en borrador.');
+        }
+
+        return view('facturas.edit', ['factura' => $factura]);
+    }
+
+    public function update(FacturaRequest $request, Factura $factura)
+    {
+        if (! $factura->puedeEditarse()) {
+            return redirect()
+                ->route('facturas.show', $factura)
+                ->with('error', 'Solo se pueden editar facturas en borrador.');
+        }
+
+        $factura->update($request->validated());
+
+        return redirect()
+            ->route('facturas.show', $factura)
+            ->with('exito', 'Borrador actualizado correctamente.');
     }
 
     public function generar(Reservacion $reservacion, FacturaService $servicio)

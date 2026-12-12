@@ -10,10 +10,17 @@ class ReservacionRequest extends FormRequest
 
     public function rules(): array
     {
+        $reservacion = $this->route('reservacion'); // null al crear
+
+        $reglasEntrada = ['required', 'date'];
+        if (! $reservacion || $this->input('fecha_entrada') !== $reservacion->fecha_entrada->toDateString()) {
+            $reglasEntrada[] = 'after_or_equal:today';
+        }
+
         return [
             'cliente_id' => ['required', 'exists:clientes,id'],
-            'habitacion_id' => ['required', 'exists:habitaciones,id'],
-            'fecha_entrada' => ['required', 'date', 'after_or_equal:today'],
+            'habitacion_id' => $reservacion ? ['nullable'] : ['required', 'exists:habitaciones,id'],
+            'fecha_entrada' => $reglasEntrada,
             'fecha_salida' => ['required', 'date', 'after:fecha_entrada'],
             'servicios' => ['nullable', 'array'],
             'servicios.*' => ['nullable', 'integer', 'min:0', 'max:99'],

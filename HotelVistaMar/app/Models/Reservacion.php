@@ -23,6 +23,7 @@ class Reservacion extends Model
 
     public function cliente()    { return $this->belongsTo(Cliente::class); }
     public function habitacion() { return $this->belongsTo(Habitacion::class); }
+    public function facturas()   { return $this->hasMany(Factura::class); }
 
     public function servicios()
     {
@@ -31,22 +32,28 @@ class Reservacion extends Model
             ->withTimestamps();
     }
 
-    public static function hayTraslape(int $habitacionId, string $entrada, string $salida): bool
+    public static function hayTraslape(int $habitacionId, string $entrada, string $salida, ?int $ignorarId = null): bool
     {
         return static::where('habitacion_id', $habitacionId)
             ->where('estado', 'Activa')
             ->where('fecha_entrada', '<', $salida)
             ->where('fecha_salida', '>', $entrada)
+            ->when($ignorarId, fn ($q) => $q->where('id', '!=', $ignorarId))
             ->exists();
+    }
+
+    public function tieneFacturaVigente(): bool
+    {
+        return $this->facturas()->whereIn('estado', ['Borrador', 'Emitida'])->exists();
+    }
+
+    public function puedeEditarse(): bool
+    {
+        return $this->estado === 'Activa' && ! $this->tieneFacturaVigente();
     }
 
     public function puedeEliminarse(): bool
     {
         return $this->estado === 'Cancelada' && ! $this->facturas()->exists();
-    }
-
-    public function facturas() 
-    { 
-        return $this->hasMany(Factura::class); 
     }
 }

@@ -26,6 +26,11 @@ class Factura extends Model
     public function cliente()     { return $this->belongsTo(Cliente::class); }
     public function detalles()    { return $this->hasMany(FacturaDetalle::class); }
 
+    public function puedeEditarse(): bool
+    {
+        return $this->estado === 'Borrador';
+    }
+
     public function puedeEliminarse(): bool
     {
         return $this->estado === 'Borrador';

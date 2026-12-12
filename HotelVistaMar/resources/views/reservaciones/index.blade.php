@@ -64,8 +64,12 @@
                                     default => 'danger',
                                 } }}">{{ $r->estado }}</span>
                             </td>
+                            
                             <td class="text-end">
                                 <a href="{{ route('reservaciones.show', $r) }}" class="btn btn-sm btn-outline-primary">Ver</a>
+                                @if ($r->puedeEditarse())
+                                <a href="{{ route('reservaciones.edit', $r) }}" class="btn btn-sm btn-outline-warning">Editar</a>
+                                 @endif
                                 {{-- NUEVO: solo aparece si la reservación está cancelada --}}
                                 @if ($r->puedeEliminarse())
                                     <button type="button" class="btn btn-sm btn-outline-danger"
