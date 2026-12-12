@@ -56,6 +56,13 @@
         </div>
     @endif
 
+    @if ($reservacion->estado !== 'Cancelada')
+        <form method="POST" action="{{ route('reservaciones.facturar', $reservacion) }}" class="mb-3">
+            @csrf
+            <button type="submit" class="btn btn-outline-primary">Generar factura</button>
+        </form>
+    @endif
+
     <div class="card">
         <div class="table-responsive">
             <table class="table align-middle mb-0">

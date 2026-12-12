@@ -5,7 +5,8 @@ use App\Http\Controllers\LoginController;
 use App\Http\Controllers\HabitacionController;
 use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\ServicioController;
-    use App\Http\Controllers\ReservacionController;
+use App\Http\Controllers\ReservacionController;
+use App\Http\Controllers\FacturaController;
 
 Route::get('/login', [LoginController::class, 'showLogin'])
     ->name('login')
@@ -37,4 +38,13 @@ Route::middleware('auth')->group(function () {
         ->name('reservaciones.cancelar');
     Route::patch('reservaciones/{reservacion}/finalizar', [ReservacionController::class, 'finalizar'])
         ->name('reservaciones.finalizar');
+    Route::post('reservaciones/{reservacion}/facturar', [FacturaController::class, 'generar'])
+    ->name('reservaciones.facturar');
+
+    Route::resource('facturas', FacturaController::class)
+        ->only(['index', 'show', 'destroy']);
+    Route::patch('facturas/{factura}/emitir', [FacturaController::class, 'emitir'])
+        ->name('facturas.emitir');
+    Route::patch('facturas/{factura}/anular', [FacturaController::class, 'anular'])
+        ->name('facturas.anular');
 });
