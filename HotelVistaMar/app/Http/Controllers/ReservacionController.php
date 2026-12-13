@@ -72,7 +72,38 @@ class ReservacionController extends Controller
         return view('reservaciones.show', ['reservacion' => $reservacion]);
     }
 
-        public function cancelar(Reservacion $reservacion, ReservacionService $servicio)
+    public function edit(Reservacion $reservacion)
+    {
+        if (! $reservacion->puedeEditarse()) {
+            return redirect()
+                ->route('reservaciones.show', $reservacion)
+                ->with('error', 'Solo se pueden editar reservaciones activas sin factura vigente.');
+        }
+
+        $reservacion->load(['servicios', 'habitacion']);
+
+        return view('reservaciones.edit', [
+            'reservacion' => $reservacion,
+            'clientes' => Cliente::orderBy('apellido')->get(),
+            'servicios' => Servicio::orderBy('nombre')->get(),
+            'cantidades' => $reservacion->servicios->pluck('pivot.cantidad', 'id'),
+        ]);
+    }
+
+    public function update(ReservacionRequest $request, Reservacion $reservacion, ReservacionService $servicio)
+    {
+        try {
+            $servicio->actualizar($reservacion, $request->validated());
+        } catch (\DomainException $e) {
+            return back()->withInput()->with('error', $e->getMessage());
+        }
+
+        return redirect()
+            ->route('reservaciones.show', $reservacion)
+            ->with('exito', 'Reservación actualizada correctamente.');
+    }
+
+    public function cancelar(Reservacion $reservacion, ReservacionService $servicio)
     {
         try {
             $servicio->cancelar($reservacion);

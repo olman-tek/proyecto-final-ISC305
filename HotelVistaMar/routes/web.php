@@ -7,6 +7,8 @@ use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\ServicioController;
 use App\Http\Controllers\ReservacionController;
 use App\Http\Controllers\FacturaController;
+use App\Http\Controllers\InicioController;
+use App\Http\Controllers\ReporteController;
 
 Route::get('/login', [LoginController::class, 'showLogin'])
     ->name('login')
@@ -20,9 +22,7 @@ Route::post('/logout', [LoginController::class, 'logout'])
     ->middleware('auth');
 
 Route::middleware('auth')->group(function () {
-    Route::get('/', function () {
-        return view('inicio');
-    })->name('inicio');
+    Route::get('/', InicioController::class)->name('inicio');
 
     Route::resource('clientes', ClienteController::class);
     Route::resource('habitaciones', HabitacionController::class)
@@ -45,4 +45,6 @@ Route::middleware('auth')->group(function () {
         ->name('facturas.emitir');
     Route::patch('facturas/{factura}/anular', [FacturaController::class, 'anular'])
         ->name('facturas.anular');
+    Route::get('reportes/facturacion', [ReporteController::class, 'facturacion'])
+        ->name('reportes.facturacion');
 });
