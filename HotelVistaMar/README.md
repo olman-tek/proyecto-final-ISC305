@@ -47,6 +47,7 @@ Además hay:
 - Guarda el precio por noche y el de cada servicio al momento de reservar, para que cambios de precio posteriores no alteren reservaciones ni facturas ya hechas.
 - Se puede **editar** mientras esté Activa y no tenga una factura vigente (Borrador o Emitida). La habitación no se cambia.
 - **Cancelar** y **finalizar** (check-out) solo aplican a reservaciones Activas. Al cancelar la habitación queda Disponible; al finalizar queda **Sucia** hasta que se marque como limpia.
+- Las habitaciones en estado **Sucia** se pueden reservar. Después del check-out quedan sucias; al marcarlas como limpias pasan a **Reservada** si tienen una reservación Activa, o a **Disponible** si no tienen ninguna.
 - Solo se **elimina** una reservación Cancelada y sin facturas.
 
 **Facturación**
@@ -97,7 +98,7 @@ Bootstrap, los íconos y la tipografía están dentro de `public/`, así que **n
 
 ```bash
 # 1. Clonar el repositorio y entrar a la carpeta de la aplicación (donde está el archivo artisan)
-git clone URL_DEL_REPOSITORIO
+git clone https://github.com/olman-tek/proyecto-final-ISC305.git
 cd proyecto-final-ISC305/HotelVistaMar
 
 # 2. Instalar las dependencias
@@ -155,7 +156,7 @@ Los seeders cargan datos de demostración para los cinco módulos:
 | `ReservacionSeeder` | 5 reservaciones en estados Activa, Cancelada y Finalizada |
 | `FacturaSeeder` | 3 facturas: una Emitida, una en Borrador y una Anulada |
 
-Las reservaciones del seeder usan fechas relativas al día en que se ejecuta, y se crean con el mismo servicio que usa la aplicación, por lo que respetan todas las reglas. Cada seeder se detiene si su tabla ya tiene datos, así que ejecutarlo de nuevo no duplica registros.
+Los seeders de habitaciones, clientes, servicios y configuración fiscal usan `updateOrCreate` para mantener los registros de demostración reproducibles. El seeder de usuarios busca la cuenta por correo antes de guardarla; los de reservaciones y facturas se detienen si ya hay registros para no duplicarlos. Las fechas de las reservaciones son relativas al día de ejecución y se crean con el mismo servicio que usa la aplicación, por lo que respetan las reglas del sistema.
 
 ### Ejecutar la aplicación
 
@@ -350,7 +351,7 @@ Casos de prueba sobre los datos de demostración.
 | CP-11 | Editar una reservación activa sin factura | Se recalculan noches y totales; el precio por noche no cambia |
 | CP-12 | Editar una reservación que ya tiene factura vigente | No se permite |
 | CP-13 | Cancelar una reservación activa | Queda Cancelada y la habitación vuelve a Disponible |
-| CP-14 | Finalizar una reservación activa | Queda Finalizada y la habitación vuelve a Disponible |
+| CP-14 | Finalizar una reservación activa | Queda Finalizada y la habitación queda en estado `Sucia` hasta que se marque como limpia |
 | CP-15 | Eliminar una reservación cancelada sin facturas / una activa | La primera se elimina; la segunda no tiene botón y la API responde 409 |
 | CP-16 | Generar la factura de una reservación | Borrador sin número, con ISV 15% y tasa turística 4% sobre el alojamiento |
 | CP-17 | Generar una segunda factura de la misma reservación | Se rechaza: ya hay una vigente |

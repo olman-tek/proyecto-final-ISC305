@@ -32,7 +32,9 @@ class ReservacionRequest extends FormRequest
             'cliente_id' => ['required', 'exists:clientes,id'],
             'canal' => ['required', Rule::in(\App\Models\Reservacion::CANALES)],
             'num_huespedes' => ['required', 'integer', 'min:1'],
-            'habitacion_id' => $reservacion ? ['nullable'] : ['required', 'exists:habitaciones,id'],
+            'habitacion_id' => $reservacion
+                ? ['nullable', Rule::in([$reservacion->habitacion_id])]
+                : ['required', 'exists:habitaciones,id'],
             'fecha_entrada' => $reglasEntrada,
             'fecha_salida' => ['required', 'date', 'after:fecha_entrada'],
             'servicios' => ['nullable', 'array'],
@@ -45,7 +47,7 @@ class ReservacionRequest extends FormRequest
     {
         return [function ($validator) {
             $reservacion = $this->route('reservacion');
-            $habitacionId = $this->input('habitacion_id') ?: $reservacion?->habitacion_id;
+            $habitacionId = $reservacion?->habitacion_id ?? $this->input('habitacion_id');
             $habitacion = $habitacionId ? Habitacion::find($habitacionId) : null;
             $huespedes = $this->input('num_huespedes');
 
@@ -67,6 +69,7 @@ class ReservacionRequest extends FormRequest
             'num_huespedes.min' => 'La cantidad mínima de huéspedes es 1.',
             'habitacion_id.required' => 'Seleccioná la habitación.',
             'habitacion_id.exists' => 'La habitación seleccionada no existe.',
+            'habitacion_id.in' => 'La habitación de una reservación existente no se puede cambiar.',
             'fecha_entrada.required' => 'La fecha de entrada es obligatoria.',
             'fecha_entrada.after_or_equal' => 'La fecha de entrada no puede ser anterior a hoy.',
             'fecha_salida.required' => 'La fecha de salida es obligatoria.',

@@ -3338,7 +3338,7 @@
             "description": "Edita cliente, fechas, servicios y observaciones. La habitación no se puede cambiar. Solo si la reservación está Activa y no tiene factura vigente (Borrador o Emitida). Recalcula los montos; los servicios ya contratados conservan su precio.",
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"cliente_id\": 1,\r\n  \"fecha_entrada\": \"2027-01-10\",\r\n  \"fecha_salida\": \"2027-01-13\",\r\n  \"servicios\": {\r\n    \"1\": 2,\r\n    \"2\": 1\r\n  },\r\n  \"observaciones\": \"Llegada tarde\",\r\n  \"canal\": \"Web\",\r\n  \"num_huespedes\": 2\r\n}",
+              "raw": "{\r\n  \"cliente_id\": 1,\r\n  \"fecha_entrada\": \"2027-01-10\",\r\n  \"fecha_salida\": \"2027-01-13\",\r\n  \"servicios\": {\r\n    \"1\": 2,\r\n    \"2\": 1\r\n  },\r\n  \"observaciones\": \"Llegada tarde\",\r\n  \"canal\": \"Web\",\r\n  \"num_huespedes\": 1\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
