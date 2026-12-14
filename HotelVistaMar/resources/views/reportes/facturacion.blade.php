@@ -3,6 +3,8 @@
 @section('titulo', 'Reporte de facturación | Hotel Vista Mar')
 
 @section('contenido')
+    @include('reportes._menu')
+
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
         <h1 class="h3 mb-0">Facturación por mes</h1>
         <form method="GET" action="{{ route('reportes.facturacion') }}" class="d-flex align-items-center gap-2">
