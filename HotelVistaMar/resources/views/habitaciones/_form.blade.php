@@ -74,4 +74,14 @@
             <div class="invalid-feedback">{{ $message }}</div>
         @enderror
     </div>
+    <div class="col-12 col-md-4">
+        <label for="piso" class="form-label">Piso (opcional)</label>
+        <input type="number" id="piso" name="piso" min="0" max="200" value="{{ old('piso', $habitacion->piso) }}" class="form-control @error('piso') is-invalid @enderror">
+        @error('piso') <div class="invalid-feedback">{{ $message }}</div> @enderror
+    </div>
+    <div class="col-12">
+        <label for="observaciones" class="form-label">Observaciones (opcional)</label>
+        <textarea id="observaciones" name="observaciones" rows="3" maxlength="2000" class="form-control @error('observaciones') is-invalid @enderror">{{ old('observaciones', $habitacion->observaciones) }}</textarea>
+        @error('observaciones') <div class="invalid-feedback">{{ $message }}</div> @enderror
+    </div>
 </div>

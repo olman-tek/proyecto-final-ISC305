@@ -44,6 +44,7 @@
                     <tr>
                         <th>Número</th>
                         <th>Tipo</th>
+                        <th>Piso</th>
                         <th>Capacidad</th>
                         <th>Precio por noche</th>
                         <th>Estado</th>
@@ -55,14 +56,22 @@
                         <tr>
                             <td>{{ $h->numero }}</td>
                             <td>{{ $h->tipo }}</td>
+                            <td>{{ $h->piso ?? '—' }}</td>
                             <td>{{ $h->capacidad }}</td>
                             <td>L {{ number_format($h->precio_noche, 2) }}</td>
                             <td>
-                                <span class="badge text-bg-{{ $h->estado === 'Disponible' ? 'success' : 'secondary' }}">
+                                <span class="badge text-bg-{{ $h->claseEstado() }}">
                                     {{ $h->estado }}
                                 </span>
                             </td>
                                 <td class="text-end">
+                                @if ($h->puedeLimpiarse())
+                                    <form method="POST" action="{{ route('habitaciones.limpiar', $h) }}" class="d-inline">
+                                        @csrf
+                                        @method('PATCH')
+                                        <button type="submit" class="btn btn-sm btn-outline-success">Marcar limpia</button>
+                                    </form>
+                                @endif
                                 <a href="{{ route('habitaciones.show', $h) }}" class="btn btn-sm btn-outline-primary">Ver</a>
                                 <a href="{{ route('habitaciones.edit', $h) }}" class="btn btn-sm btn-outline-warning">Editar</a>
                                 <button type="button" class="btn btn-sm btn-outline-danger"
@@ -73,7 +82,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="text-center text-muted py-4">
+                            <td colspan="7" class="text-center text-muted py-4">
                                 No se encontraron habitaciones con esos criterios.
                             </td>
                         </tr>

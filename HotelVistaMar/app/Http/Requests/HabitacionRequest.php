@@ -23,6 +23,8 @@ class HabitacionRequest extends FormRequest
             'tipo' => ['required', Rule::in(Habitacion::TIPOS)],
             'capacidad' => ['required', 'integer', 'min:1', 'max:20'],
             'descripcion' => ['nullable', 'string', 'max:255'],
+            'piso' => ['nullable', 'integer', 'min:0', 'max:200'],
+            'observaciones' => ['nullable', 'string', 'max:2000'],
             'precio_noche' => ['required', 'numeric', 'min:0.01', 'max:99999999.99'],
             'estado' => ['sometimes', 'required', Rule::in(Habitacion::ESTADOS)],
             'hora_checkin_estandar' => ['sometimes', 'required', 'date_format:H:i'],

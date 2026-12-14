@@ -80,6 +80,36 @@ class HabitacionController extends Controller
             ->with('exito', 'Habitación actualizada correctamente.');
     }
 
+    /** Limpieza terminada: la habitación vuelve a estar lista para usarse. */
+    public function limpiar(Habitacion $habitacion)
+    {
+        if (! $habitacion->puedeLimpiarse()) {
+            return back()->with('error', 'Solo se pueden marcar como limpias las habitaciones sucias.');
+        }
+
+        $habitacion->update(['estado' => $habitacion->estadoListo()]);
+
+        return back()->with('exito', 'Habitación ' . $habitacion->numero . ' limpia y lista para usarse.');
+    }
+
+    /** Envía la habitación a mantenimiento o, si ya está en él, lo da por terminado. */
+    public function mantenimiento(Habitacion $habitacion)
+    {
+        if ($habitacion->estado === 'Mantenimiento') {
+            $habitacion->update(['estado' => $habitacion->estadoListo()]);
+
+            return back()->with('exito', 'Mantenimiento terminado en la habitación ' . $habitacion->numero . '.');
+        }
+
+        if (! $habitacion->puedeEnviarseAMantenimiento()) {
+            return back()->with('error', 'Solo se envían a mantenimiento habitaciones disponibles o sucias, no las reservadas u ocupadas.');
+        }
+
+        $habitacion->update(['estado' => 'Mantenimiento']);
+
+        return back()->with('exito', 'Habitación ' . $habitacion->numero . ' enviada a mantenimiento.');
+    }
+
     public function destroy(Habitacion $habitacion)
     {
         if (! $habitacion->puedeEliminarse()) {

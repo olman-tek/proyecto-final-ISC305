@@ -14,6 +14,8 @@ return new class extends Migration
             $table->string('tipo', 50);
             $table->unsignedInteger('capacidad');
             $table->string('descripcion', 255)->nullable();
+            $table->unsignedInteger('piso')->nullable();
+            $table->text('observaciones')->nullable();
             $table->decimal('precio_noche', 10, 2);
             $table->string('estado', 20)->default('Disponible');
             $table->time('hora_checkin_estandar')->default('15:00:00');
