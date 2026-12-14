@@ -15,6 +15,8 @@ return new class extends Migration
             $table->id();
             $table->foreignId('cliente_id')->constrained('clientes')->restrictOnDelete();
             $table->foreignId('habitacion_id')->constrained('habitaciones')->restrictOnDelete();
+            $table->string('canal', 20)->default('Directa');
+            $table->unsignedInteger('num_huespedes')->default(1);
             $table->date('fecha_entrada');
             $table->date('fecha_salida');
             $table->unsignedInteger('noches');

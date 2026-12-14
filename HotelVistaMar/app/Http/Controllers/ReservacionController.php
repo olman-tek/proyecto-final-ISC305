@@ -17,6 +17,7 @@ class ReservacionController extends Controller
         $buscar = $request->query('buscar');
         $estado = $request->query('estado');
         $desde = $request->query('desde');
+        $canal = $request->query('canal');
 
         $reservaciones = Reservacion::with(['cliente', 'habitacion'])
             ->when($buscar, function ($q) use ($buscar) {
@@ -30,6 +31,7 @@ class ReservacionController extends Controller
             })
             ->when($estado, fn ($q) => $q->where('estado', $estado))
             ->when($desde, fn ($q) => $q->whereDate('fecha_entrada', '>=', $desde))
+            ->when($canal, fn ($q) => $q->where('canal', $canal))
             ->orderByDesc('fecha_entrada')
             ->paginate(5)
             ->withQueryString();
@@ -39,6 +41,8 @@ class ReservacionController extends Controller
             'buscar' => $buscar,
             'estado' => $estado,
             'desde' => $desde,
+            'canal' => $canal,
+            'canales' => Reservacion::CANALES,
             'estados' => Reservacion::ESTADOS,
         ]);
     }
@@ -126,7 +130,7 @@ class ReservacionController extends Controller
 
         return redirect()
             ->route('reservaciones.show', $reservacion)
-            ->with('exito', 'Reservación finalizada. La habitación quedó disponible.');
+            ->with('exito', 'Reservación finalizada. La habitación quedó pendiente de limpieza.');
     }
 
     public function destroy(Reservacion $reservacion)

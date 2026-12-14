@@ -30,6 +30,8 @@ class ReservacionService
             $reservacion = Reservacion::create([
                 'cliente_id' => $datos['cliente_id'],
                 'habitacion_id' => $habitacion->id,
+                'canal' => $datos['canal'] ?? 'Directa',
+                'num_huespedes' => $datos['num_huespedes'] ?? 1,
                 'fecha_entrada' => $datos['fecha_entrada'],
                 'fecha_salida' => $datos['fecha_salida'],
                 'noches' => $c['noches'],
@@ -42,7 +44,9 @@ class ReservacionService
             ]);
 
             $reservacion->servicios()->attach($c['pivote']);
-            $habitacion->update(['estado' => 'Reservada']);
+            if ($habitacion->estado === 'Disponible') {
+                $habitacion->update(['estado' => 'Reservada']);
+            }
 
             return $reservacion;
         });
@@ -69,6 +73,8 @@ class ReservacionService
 
             $actual->update([
                 'cliente_id' => $datos['cliente_id'],
+                'canal' => $datos['canal'] ?? $actual->canal,
+                'num_huespedes' => $datos['num_huespedes'] ?? $actual->num_huespedes,
                 'fecha_entrada' => $datos['fecha_entrada'],
                 'fecha_salida' => $datos['fecha_salida'],
                 'noches' => $c['noches'],
@@ -151,7 +157,10 @@ class ReservacionService
                 ->exists();
 
             if (! $tieneOtraActiva && $habitacion->estado !== 'Mantenimiento') {
-                $habitacion->update(['estado' => 'Disponible']);
+                // Al finalizar (check-out) la habitación queda sucia hasta que se limpie;
+                // si se cancela, vuelve a estar disponible (salvo que ya estuviera sucia).
+                $nuevo = ($estado === 'Finalizada' || $habitacion->estado === 'Sucia') ? 'Sucia' : 'Disponible';
+                $habitacion->update(['estado' => $nuevo]);
             }
 
             return $actual;

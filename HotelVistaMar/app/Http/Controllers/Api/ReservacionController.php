@@ -16,6 +16,7 @@ class ReservacionController extends Controller
         $request->validate([
             'estado' => ['nullable', Rule::in(Reservacion::ESTADOS)],
             'desde' => ['nullable', 'date'],
+            'canal' => ['nullable', Rule::in(Reservacion::CANALES)],
         ]);
 
         $reservaciones = Reservacion::with(['cliente', 'habitacion'])
@@ -30,6 +31,7 @@ class ReservacionController extends Controller
             })
             ->when($request->query('estado'), fn ($q, $v) => $q->where('estado', $v))
             ->when($request->query('desde'), fn ($q, $v) => $q->whereDate('fecha_entrada', '>=', $v))
+            ->when($request->query('canal'), fn ($q, $v) => $q->where('canal', $v))
             ->orderByDesc('fecha_entrada')
             ->paginate(10)
             ->withQueryString();

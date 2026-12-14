@@ -29,6 +29,10 @@
 
                 <dt class="col-sm-3">Estado</dt>
                 <dd class="col-sm-9">{{ $reservacion->estado }}</dd>
+                <dt class="col-sm-3">Canal</dt>
+                <dd class="col-sm-9">{{ $reservacion->canal }}</dd>
+                <dt class="col-sm-3">Huéspedes</dt>
+                <dd class="col-sm-9">{{ $reservacion->num_huespedes }}</dd>
 
                 @if ($reservacion->observaciones)
                     <dt class="col-sm-3">Observaciones</dt>

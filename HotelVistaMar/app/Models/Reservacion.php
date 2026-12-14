@@ -9,9 +9,10 @@ class Reservacion extends Model
     protected $table = 'reservaciones';
 
     public const ESTADOS = ['Activa', 'Finalizada', 'Cancelada'];
+    public const CANALES = ['Directa', 'Teléfono', 'Web', 'Agencia'];
 
     protected $fillable = [
-        'cliente_id', 'habitacion_id', 'fecha_entrada', 'fecha_salida', 'noches',
+        'cliente_id', 'habitacion_id', 'canal', 'num_huespedes', 'fecha_entrada', 'fecha_salida', 'noches',
         'precio_noche', 'total_alojamiento', 'total_servicios', 'total',
         'estado', 'observaciones',
     ];

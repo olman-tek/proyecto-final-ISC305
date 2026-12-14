@@ -11,6 +11,18 @@
 
         <div class="row g-3">
             <div class="col-12 col-md-6">
+                <label for="canal" class="form-label">Canal</label>
+                <select id="canal" name="canal" class="form-select @error('canal') is-invalid @enderror" required>
+                    @foreach (\App\Models\Reservacion::CANALES as $canal)<option value="{{ $canal }}" @selected(old('canal', $reservacion->canal) === $canal)>{{ $canal }}</option>@endforeach
+                </select>
+                @error('canal') <div class="invalid-feedback">{{ $message }}</div> @enderror
+            </div>
+            <div class="col-12 col-md-6">
+                <label for="num_huespedes" class="form-label">Número de huéspedes</label>
+                <input type="number" id="num_huespedes" name="num_huespedes" min="1" max="{{ $reservacion->habitacion->capacidad }}" value="{{ old('num_huespedes', $reservacion->num_huespedes) }}" class="form-control @error('num_huespedes') is-invalid @enderror" required>
+                @error('num_huespedes') <div class="invalid-feedback">{{ $message }}</div> @enderror
+            </div>
+            <div class="col-12 col-md-6">
                 <label for="cliente_id" class="form-label">Cliente</label>
                 <select id="cliente_id" name="cliente_id"
                         class="form-select @error('cliente_id') is-invalid @enderror" required>

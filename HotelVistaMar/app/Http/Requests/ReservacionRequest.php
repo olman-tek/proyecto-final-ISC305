@@ -2,11 +2,22 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Habitacion;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class ReservacionRequest extends FormRequest
 {
     public function authorize(): bool { return true; }
+
+    protected function prepareForValidation(): void
+    {
+        $reservacion = $this->route('reservacion');
+        $this->merge([
+            'canal' => $this->input('canal', $reservacion?->canal ?? 'Directa'),
+            'num_huespedes' => $this->input('num_huespedes', $reservacion?->num_huespedes ?? 1),
+        ]);
+    }
 
     public function rules(): array
     {
@@ -19,6 +30,8 @@ class ReservacionRequest extends FormRequest
 
         return [
             'cliente_id' => ['required', 'exists:clientes,id'],
+            'canal' => ['required', Rule::in(\App\Models\Reservacion::CANALES)],
+            'num_huespedes' => ['required', 'integer', 'min:1'],
             'habitacion_id' => $reservacion ? ['nullable'] : ['required', 'exists:habitaciones,id'],
             'fecha_entrada' => $reglasEntrada,
             'fecha_salida' => ['required', 'date', 'after:fecha_entrada'],
@@ -28,11 +41,30 @@ class ReservacionRequest extends FormRequest
         ];
     }
 
+    public function after(): array
+    {
+        return [function ($validator) {
+            $reservacion = $this->route('reservacion');
+            $habitacionId = $this->input('habitacion_id') ?: $reservacion?->habitacion_id;
+            $habitacion = $habitacionId ? Habitacion::find($habitacionId) : null;
+            $huespedes = $this->input('num_huespedes');
+
+            if ($habitacion && is_numeric($huespedes) && (int) $huespedes > $habitacion->capacidad) {
+                $validator->errors()->add('num_huespedes', 'La cantidad de huéspedes no puede superar la capacidad de la habitación (' . $habitacion->capacidad . ').');
+            }
+        }];
+    }
+
     public function messages(): array
     {
         return [
             'cliente_id.required' => 'Seleccioná el cliente.',
             'cliente_id.exists' => 'El cliente seleccionado no existe.',
+            'canal.required' => 'Seleccioná el canal de reservación.',
+            'canal.in' => 'El canal seleccionado no es válido.',
+            'num_huespedes.required' => 'Indicá la cantidad de huéspedes.',
+            'num_huespedes.integer' => 'La cantidad de huéspedes debe ser un número entero.',
+            'num_huespedes.min' => 'La cantidad mínima de huéspedes es 1.',
             'habitacion_id.required' => 'Seleccioná la habitación.',
             'habitacion_id.exists' => 'La habitación seleccionada no existe.',
             'fecha_entrada.required' => 'La fecha de entrada es obligatoria.',

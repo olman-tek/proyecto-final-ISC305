@@ -26,6 +26,9 @@
                 <input type="date" name="desde" value="{{ $desde }}" class="form-control"
                        title="Entrada desde">
             </div>
+            <div class="col-6 col-md-3">
+                <select name="canal" class="form-select"><option value="">Todos los canales</option>@foreach ($canales as $c)<option value="{{ $c }}" @selected($canal === $c)>{{ $c }}</option>@endforeach</select>
+            </div>
             <div class="col-12 col-md-2 d-flex gap-2">
                 <button type="submit" class="btn btn-primary flex-fill">Filtrar</button>
                 <a href="{{ route('reservaciones.index') }}" class="btn btn-outline-secondary flex-fill">Limpiar</a>
@@ -43,6 +46,8 @@
                         <th>Habitación</th>
                         <th>Entrada</th>
                         <th>Salida</th>
+                        <th>Canal</th>
+                        <th>Huéspedes</th>
                         <th>Total</th>
                         <th>Estado</th>
                         <th class="text-end">Acciones</th>
@@ -56,6 +61,8 @@
                             <td>{{ $r->habitacion->numero }}</td>
                             <td>{{ $r->fecha_entrada->format('d/m/Y') }}</td>
                             <td>{{ $r->fecha_salida->format('d/m/Y') }}</td>
+                            <td>{{ $r->canal }}</td>
+                            <td>{{ $r->num_huespedes }}</td>
                             <td>L {{ number_format($r->total, 2) }}</td>
                             <td>
                                 <span class="badge text-bg-{{ match ($r->estado) {
@@ -81,7 +88,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="8" class="text-center text-muted py-4">
+                            <td colspan="10" class="text-center text-muted py-4">
                                 No se encontraron reservaciones con esos criterios.
                             </td>
                         </tr>
