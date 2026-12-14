@@ -11,6 +11,7 @@ return new class extends Migration
         Schema::create('servicios', function (Blueprint $table) {
             $table->id();
             $table->string('nombre', 60)->unique();
+            $table->string('categoria', 30)->default('Otros');
             $table->decimal('precio', 10, 2);
             $table->timestamps();
         });

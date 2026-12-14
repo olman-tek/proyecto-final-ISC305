@@ -13,11 +13,13 @@ class ServicioController extends Controller
         $buscar = $request->query('buscar');
         $precioMin = $request->query('precio_min');
         $precioMax = $request->query('precio_max');
+        $categoria = $request->query('categoria');
 
         $servicios = Servicio::query()
             ->when($buscar, fn ($q, $v) => $q->where('nombre', 'like', "%{$v}%"))
             ->when(is_numeric($precioMin), fn ($q) => $q->where('precio', '>=', $precioMin))
             ->when(is_numeric($precioMax), fn ($q) => $q->where('precio', '<=', $precioMax))
+            ->when($categoria, fn ($q) => $q->where('categoria', $categoria))
             ->orderBy('nombre')
             ->paginate(5)
             ->withQueryString();
@@ -27,6 +29,8 @@ class ServicioController extends Controller
             'buscar' => $buscar,
             'precioMin' => $precioMin,
             'precioMax' => $precioMax,
+            'categoria' => $categoria,
+            'categorias' => Servicio::CATEGORIAS,
         ]);
     }
     
@@ -51,6 +55,11 @@ class ServicioController extends Controller
         return view('servicios.edit', [
             'servicio' => $servicio,
         ]);
+    }
+
+    public function show(Servicio $servicio)
+    {
+        return view('servicios.show', ['servicio' => $servicio]);
     }
 
     public function update(ServicioRequest $request, Servicio $servicio)

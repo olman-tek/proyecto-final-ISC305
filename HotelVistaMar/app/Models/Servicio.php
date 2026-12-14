@@ -6,10 +6,12 @@ use Illuminate\Database\Eloquent\Model;
 
 class Servicio extends Model
 {
+    public const CATEGORIAS = ['Alimentos', 'Lavandería', 'Spa', 'Transporte', 'Otros'];
     protected $table = 'servicios';
 
     protected $fillable = [
         'nombre',
+        'categoria',
         'precio',
     ];
 

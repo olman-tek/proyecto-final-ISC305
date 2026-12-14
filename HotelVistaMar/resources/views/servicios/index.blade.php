@@ -16,6 +16,7 @@
                 <thead class="table-light">
                     <tr>
                         <th>Nombre</th>
+                        <th>Categoría</th>
                         <th>Precio</th>
                         <th class="text-end">Acciones</th>
                     </tr>
@@ -24,8 +25,10 @@
                     @forelse ($servicios as $s)
                         <tr>
                             <td>{{ $s->nombre }}</td>
+                            <td>{{ $s->categoria }}</td>
                             <td>L {{ number_format($s->precio, 2) }}</td>
                             <td class="text-end">
+                                <a href="{{ route('servicios.show', $s) }}" class="btn btn-sm btn-outline-primary">Ver</a>
                                 <a href="{{ route('servicios.edit', $s) }}" class="btn btn-sm btn-outline-warning">Editar</a>
                                 <button type="button" class="btn btn-sm btn-outline-danger"
                                         data-bs-toggle="modal" data-bs-target="#modalEliminar"
@@ -35,7 +38,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="3" class="text-center text-muted py-4">
+                            <td colspan="4" class="text-center text-muted py-4">
                                 No se encontraron servicios con esos criterios.
                             </td>
                         </tr>

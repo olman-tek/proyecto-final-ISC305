@@ -18,4 +18,13 @@
             <div class="invalid-feedback">{{ $message }}</div>
         @enderror
     </div>
+    <div class="col-12 col-md-4">
+        <label for="categoria" class="form-label">Categoría</label>
+        <select id="categoria" name="categoria" class="form-select @error('categoria') is-invalid @enderror" required>
+            @foreach (\App\Models\Servicio::CATEGORIAS as $c)
+                <option value="{{ $c }}" @selected(old('categoria', $servicio->categoria ?? 'Otros') === $c)>{{ $c }}</option>
+            @endforeach
+        </select>
+        @error('categoria') <div class="invalid-feedback">{{ $message }}</div> @enderror
+    </div>
 </div>

@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Servicio;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -20,6 +21,7 @@ class ServicioRequest extends FormRequest
                 Rule::unique('servicios', 'nombre')->ignore($this->route('servicio')),
             ],
             'precio' => ['required', 'numeric', 'min:0.01', 'max:99999999.99'],
+            'categoria' => ['required', Rule::in(Servicio::CATEGORIAS)],
         ];
     }
 
@@ -33,6 +35,8 @@ class ServicioRequest extends FormRequest
             'precio.numeric' => 'El precio debe ser un número.',
             'precio.min' => 'El precio debe ser mayor que cero.',
             'precio.max' => 'El precio es demasiado alto.',
+            'categoria.required' => 'Seleccioná la categoría del servicio.',
+            'categoria.in' => 'La categoría seleccionada no es válida.',
         ];
     }
 }
