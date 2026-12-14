@@ -15,9 +15,11 @@ class Cliente extends Model
         'apellido',
         'telefono',
         'correo',
+        'pais',
     ];
 
     public function reservaciones() { return $this->hasMany(Reservacion::class); }
+    public function facturas()      { return $this->hasMany(Factura::class); }
     
     public function puedeEliminarse(): bool { return ! $this->reservaciones()->exists(); }
 }

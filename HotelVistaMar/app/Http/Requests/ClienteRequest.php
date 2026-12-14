@@ -7,6 +7,11 @@ use Illuminate\Validation\Rule;
 
 class ClienteRequest extends FormRequest
 {
+    protected function prepareForValidation(): void
+    {
+        $this->merge(['pais' => $this->input('pais', $this->route('cliente')?->pais ?? 'Honduras')]);
+    }
+
     public function authorize(): bool
     {
         return true;
@@ -24,6 +29,7 @@ class ClienteRequest extends FormRequest
             'apellido' => ['required', 'string', 'max:60'],
             'telefono' => ['nullable', 'regex:/^[0-9+\-\s()]{8,20}$/'],
             'correo' => ['nullable', 'email', 'max:100'],
+            'pais' => ['required', 'string', 'max:80'],
         ];
     }
 
@@ -41,6 +47,8 @@ class ClienteRequest extends FormRequest
             'telefono.regex' => 'El teléfono solo puede llevar números, espacios, guiones y paréntesis (8 a 20 caracteres).',
             'correo.email' => 'Escribí un correo válido, por ejemplo nombre@correo.com.',
             'correo.max' => 'El correo no puede superar los 100 caracteres.',
+            'pais.required' => 'El país es obligatorio.',
+            'pais.max' => 'El país no puede superar los 80 caracteres.',
         ];
     }
 }

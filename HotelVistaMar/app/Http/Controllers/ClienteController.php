@@ -51,6 +51,24 @@ class ClienteController extends Controller
             ->with('exito', 'Cliente creado correctamente.');
     }
 
+    public function show(Cliente $cliente)
+    {
+        $reservaciones = $cliente->reservaciones()
+            ->with('habitacion')
+            ->orderByDesc('fecha_entrada')
+            ->get();
+
+        $facturas = $cliente->facturas()->orderByDesc('id')->get();
+
+        return view('clientes.show', [
+            'cliente' => $cliente,
+            'reservaciones' => $reservaciones,
+            'facturas' => $facturas,
+            'noches' => (int) $reservaciones->where('estado', 'Finalizada')->sum('noches'),
+            'facturado' => (float) $facturas->where('estado', 'Emitida')->sum('total'),
+        ]);
+    }
+
     public function edit(Cliente $cliente)
     {
         return view('clientes.edit', [

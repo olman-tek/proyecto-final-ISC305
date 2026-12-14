@@ -58,4 +58,9 @@
             <div class="invalid-feedback">{{ $message }}</div>
         @enderror
     </div>
+    <div class="col-12 col-md-6">
+        <label for="pais" class="form-label">País</label>
+        <input type="text" id="pais" name="pais" maxlength="80" value="{{ old('pais', $cliente->pais ?: 'Honduras') }}" class="form-control @error('pais') is-invalid @enderror" required>
+        @error('pais') <div class="invalid-feedback">{{ $message }}</div> @enderror
+    </div>
 </div>
