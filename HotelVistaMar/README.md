@@ -21,8 +21,8 @@ Un hotel pequeño suele llevar sus reservaciones y facturas en cuadernos u hojas
 
 | Módulo | Tipo | Función |
 |---|---|---|
-| **Habitaciones** | Catálogo | Inventario de habitaciones con tipo, capacidad, precio por noche y estado (Disponible, Reservada, Ocupada, Mantenimiento). |
-| **Clientes** | Catálogo | Huéspedes con identidad y RTN (necesario para la factura). |
+| **Habitaciones** | Catálogo | Inventario de habitaciones con tipo, capacidad, precio por noche y estado (Disponible, Reservada, Ocupada, Sucia, Mantenimiento), con acciones para marcarlas como limpias y enviarlas a mantenimiento. |
+| **Clientes** | Catálogo | Huéspedes con identidad y RTN (necesario para la factura), con su historial de reservaciones y facturas. |
 | **Servicios adicionales** | Catálogo | Desayuno, lavandería, transporte, etc., con su precio. |
 | **Reservaciones** | Transaccional | Crea la estadía, calcula noches y costos, suma servicios y cambia el estado de la habitación. |
 | **Facturación** | Documento fiscal | Genera la factura de cada reservación con CAI, RTN, ISV 15% y tasa turística 4%. |
@@ -32,6 +32,9 @@ Cada módulo tiene crear, mostrar, actualizar y eliminar, con búsqueda, filtros
 Además hay:
 
 - Un **panel de inicio** con la ocupación, las reservaciones activas, las próximas llegadas, lo facturado en el mes y una alerta cuando el CAI está por vencer.
+- Otros dos reportes en el menú *Reportes*: **ocupación por mes** (noches vendidas frente a noches disponibles) y **servicios más vendidos** (unidades e ingreso por servicio, por año). Son consultas de solo lectura.
+- Los servicios se clasifican en Alimentos, Lavandería, Spa, Transporte u Otros; las reservaciones registran canal (Directa por defecto) y huéspedes, limitados por la capacidad de la habitación. El reporte de solo lectura **Reservaciones por canal** presenta cantidad e ingreso con filtro por año.
+- Las habitaciones admiten piso y observaciones opcionales. Los clientes registran país, Honduras por defecto.
 - Un **reporte de facturación** (menú *Reportes*) con todos los meses del año elegido: facturas emitidas, subtotal, ISV, tasa turística y total de cada mes, un gráfico de barras, el mejor mes y el total del año. Muestra también el ingreso del hotel sin impuestos, porque el ISV y la tasa turística no son ganancia del hotel. Solo cuenta facturas emitidas, por su fecha de emisión.
 
 ### Reglas de negocio
@@ -43,7 +46,7 @@ Además hay:
 - La fecha de salida debe ser posterior a la de entrada.
 - Guarda el precio por noche y el de cada servicio al momento de reservar, para que cambios de precio posteriores no alteren reservaciones ni facturas ya hechas.
 - Se puede **editar** mientras esté Activa y no tenga una factura vigente (Borrador o Emitida). La habitación no se cambia.
-- **Cancelar** y **finalizar** (check-out) solo aplican a reservaciones Activas y liberan la habitación.
+- **Cancelar** y **finalizar** (check-out) solo aplican a reservaciones Activas. Al cancelar la habitación queda Disponible; al finalizar queda **Sucia** hasta que se marque como limpia.
 - Solo se **elimina** una reservación Cancelada y sin facturas.
 
 **Facturación**
@@ -240,14 +243,14 @@ Las rutas protegidas son las mismas para los cinco módulos. Para `{recurso}` us
 |---|---|
 | Habitaciones | `buscar` (número), `tipo`, `estado`, `page` |
 | Clientes | `buscar` (nombre, apellido o identidad), `rtn` (`con` o `sin`), `page` |
-| Servicios | `buscar` (nombre), `precio_min`, `precio_max`, `page` |
-| Reservaciones | `buscar` (cliente, identidad o habitación), `estado`, `desde` (AAAA-MM-DD), `page` |
+| Servicios | `buscar` (nombre), `precio_min`, `precio_max`, `categoria` (Alimentos, Lavandería, Spa, Transporte u Otros), `page` |
+| Reservaciones | `buscar` (cliente, identidad o habitación), `estado`, `desde` (AAAA-MM-DD), `canal` (Directa, Teléfono, Web o Agencia), `page` |
 | Facturas | `buscar` (número, cliente o RTN), `estado`, `desde` (AAAA-MM-DD), `page` |
 
 Los parámetros se combinan entre sí. Ejemplo:
 
 ```http
-GET /api/reservaciones?estado=Activa&desde=2026-12-01&page=2
+GET /api/reservaciones?estado=Activa&desde=2026-12-01&canal=Web&page=2
 ```
 
 ### Ejemplo: crear una reservación
@@ -369,7 +372,7 @@ Casos de prueba sobre los datos de demostración.
 
 - Pagos en línea.
 - Facturación electrónica con validación en línea.
-- Factura en PDF o imprimible, exportación de reportes a Excel y reportes de ocupación o de servicios más vendidos.
+- Factura en PDF o imprimible y exportación de reportes a Excel.
 - Salones de eventos, caja con turnos y bitácora de auditoría.
 - Roles y permisos diferenciados.
 - Aplicación móvil para recepción y para huéspedes, que consumiría esta misma API.

@@ -74,7 +74,7 @@
         </div>
         <div class="col-6 col-lg-3">
             <div class="card hvm-kpi hvm-kpi-gris"><div class="card-body">
-                <div><div class="hvm-kpi-label">Mantenimiento</div><div class="hvm-kpi-value">{{ $porEstado['Mantenimiento'] ?? 0 }}</div></div>
+                <div><div class="hvm-kpi-label">Mantenimiento</div><div class="hvm-kpi-value">{{ $porEstado['Mantenimiento'] ?? 0 }}</div><div class="small text-muted">{{ $porEstado['Sucia'] ?? 0 }} por limpiar</div></div>
                 <span class="hvm-kpi-icono"><i class="bi bi-wrench-adjustable"></i></span>
             </div></div>
         </div>

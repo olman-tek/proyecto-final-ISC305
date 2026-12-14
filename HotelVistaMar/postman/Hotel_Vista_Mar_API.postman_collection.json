@@ -425,7 +425,7 @@
     },
     {
       "name": "Habitaciones",
-      "description": "Inventario de habitaciones, precios y estado. Tipos: Sencilla, Doble, Junior Suite, Familiar, Suite. Estados: Disponible, Reservada, Ocupada, Mantenimiento.",
+      "description": "Inventario de habitaciones, precios y estado. Tipos: Sencilla, Doble, Junior Suite, Familiar, Suite. Estados: Disponible, Reservada, Ocupada, Sucia, Mantenimiento.",
       "item": [
         {
           "name": "Listar habitaciones (búsqueda, filtros y paginación)",
@@ -739,7 +739,7 @@
             "description": "Crea un registro. Valida los campos en el servidor (422 con `errors` por campo).",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"numero\": \"301\",\n  \"tipo\": \"Doble\",\n  \"capacidad\": 2,\n  \"descripcion\": \"Habitación doble con balcón\",\n  \"precio_noche\": 1400.0,\n  \"estado\": \"Disponible\",\n  \"hora_checkin_estandar\": \"15:00\"\n}",
+              "raw": "{\r\n  \"numero\": \"301\",\r\n  \"tipo\": \"Doble\",\r\n  \"capacidad\": 2,\r\n  \"descripcion\": \"Habitación doble con balcón\",\r\n  \"precio_noche\": 1400.0,\r\n  \"estado\": \"Disponible\",\r\n  \"hora_checkin_estandar\": \"15:00\",\r\n  \"piso\": 3,\r\n  \"observaciones\": \"Cerca del ascensor\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -880,7 +880,7 @@
             "description": "Reemplaza los datos del registro. Se envían todos los campos obligatorios.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"numero\": \"301\",\n  \"tipo\": \"Doble\",\n  \"capacidad\": 2,\n  \"descripcion\": \"Habitación doble con balcón\",\n  \"precio_noche\": 1400.0,\n  \"estado\": \"Disponible\",\n  \"hora_checkin_estandar\": \"15:00\"\n}",
+              "raw": "{\r\n  \"numero\": \"301\",\r\n  \"tipo\": \"Doble\",\r\n  \"capacidad\": 2,\r\n  \"descripcion\": \"Habitación doble con balcón\",\r\n  \"precio_noche\": 1400.0,\r\n  \"estado\": \"Disponible\",\r\n  \"hora_checkin_estandar\": \"15:00\",\r\n  \"piso\": 3,\r\n  \"observaciones\": \"Cerca del ascensor\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1507,7 +1507,7 @@
             "description": "Crea un registro. Valida los campos en el servidor (422 con `errors` por campo).",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"identidad\": \"0801-2000-00001\",\n  \"rtn\": \"08012000000010\",\n  \"nombre\": \"Pedro\",\n  \"apellido\": \"Navarro\",\n  \"telefono\": \"9900-1122\",\n  \"correo\": \"pedro.navarro@example.com\"\n}",
+              "raw": "{\r\n  \"identidad\": \"0801-2000-00001\",\r\n  \"rtn\": \"08012000000010\",\r\n  \"nombre\": \"Pedro\",\r\n  \"apellido\": \"Navarro\",\r\n  \"telefono\": \"9900-1122\",\r\n  \"correo\": \"pedro.navarro@example.com\",\r\n  \"pais\": \"Honduras\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1648,7 +1648,7 @@
             "description": "Reemplaza los datos del registro. Se envían todos los campos obligatorios.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"identidad\": \"0801-2000-00001\",\n  \"rtn\": \"08012000000010\",\n  \"nombre\": \"Pedro\",\n  \"apellido\": \"Navarro\",\n  \"telefono\": \"9900-1122\",\n  \"correo\": \"pedro.navarro@example.com\"\n}",
+              "raw": "{\r\n  \"identidad\": \"0801-2000-00001\",\r\n  \"rtn\": \"08012000000010\",\r\n  \"nombre\": \"Pedro\",\r\n  \"apellido\": \"Navarro\",\r\n  \"telefono\": \"9900-1122\",\r\n  \"correo\": \"pedro.navarro@example.com\",\r\n  \"pais\": \"Honduras\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -2024,6 +2024,12 @@
                   "value": "2",
                   "description": "Número de página.",
                   "disabled": true
+                },
+                {
+                  "key": "categoria",
+                  "value": "Alimentos",
+                  "description": "Filtra por categoría: Alimentos, Lavandería, Spa, Transporte u Otros.",
+                  "disabled": true
                 }
               ]
             },
@@ -2293,7 +2299,7 @@
             "description": "Crea un registro. Valida los campos en el servidor (422 con `errors` por campo).",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nombre\": \"Cena para dos\",\n  \"precio\": 1100.0\n}",
+              "raw": "{\r\n  \"nombre\": \"Cena para dos\",\r\n  \"precio\": 1100.0,\r\n  \"categoria\": \"Alimentos\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -2434,7 +2440,7 @@
             "description": "Reemplaza los datos del registro. Se envían todos los campos obligatorios.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"nombre\": \"Cena para dos\",\n  \"precio\": 1100.0\n}",
+              "raw": "{\r\n  \"nombre\": \"Cena para dos\",\r\n  \"precio\": 1100.0,\r\n  \"categoria\": \"Alimentos\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -2810,6 +2816,12 @@
                   "value": "2",
                   "description": "Número de página.",
                   "disabled": true
+                },
+                {
+                  "key": "canal",
+                  "value": "Web",
+                  "description": "Filtra por canal: Directa, Teléfono, Web o Agencia.",
+                  "disabled": true
                 }
               ]
             },
@@ -3138,7 +3150,7 @@
             "description": "Crea la reservación (estado Activa) y marca la habitación como Reservada. Usá una habitación sin reservaciones en esas fechas.\n\n- `fecha_entrada` no puede ser anterior a hoy.\n- `fecha_salida` debe ser posterior a la entrada.\n- Responde 409 si la habitación está en mantenimiento o ya está reservada en esas fechas.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"cliente_id\": 1,\n  \"habitacion_id\": 6,\n  \"fecha_entrada\": \"2027-01-10\",\n  \"fecha_salida\": \"2027-01-12\",\n  \"servicios\": {\n    \"1\": 2\n  },\n  \"observaciones\": \"Llegada tarde\"\n}",
+              "raw": "{\r\n  \"cliente_id\": 1,\r\n  \"habitacion_id\": 6,\r\n  \"fecha_entrada\": \"2027-01-10\",\r\n  \"fecha_salida\": \"2027-01-12\",\r\n  \"servicios\": {\r\n    \"1\": 2\r\n  },\r\n  \"observaciones\": \"Llegada tarde\",\r\n  \"canal\": \"Web\",\r\n  \"num_huespedes\": 2\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -3326,7 +3338,7 @@
             "description": "Edita cliente, fechas, servicios y observaciones. La habitación no se puede cambiar. Solo si la reservación está Activa y no tiene factura vigente (Borrador o Emitida). Recalcula los montos; los servicios ya contratados conservan su precio.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"cliente_id\": 1,\n  \"fecha_entrada\": \"2027-01-10\",\n  \"fecha_salida\": \"2027-01-13\",\n  \"servicios\": {\n    \"1\": 2,\n    \"2\": 1\n  },\n  \"observaciones\": \"Llegada tarde\"\n}",
+              "raw": "{\r\n  \"cliente_id\": 1,\r\n  \"fecha_entrada\": \"2027-01-10\",\r\n  \"fecha_salida\": \"2027-01-13\",\r\n  \"servicios\": {\r\n    \"1\": 2,\r\n    \"2\": 1\r\n  },\r\n  \"observaciones\": \"Llegada tarde\",\r\n  \"canal\": \"Web\",\r\n  \"num_huespedes\": 2\r\n}",
               "options": {
                 "raw": {
                   "language": "json"

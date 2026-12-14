@@ -27,6 +27,10 @@ Route::middleware('auth')->group(function () {
     Route::resource('clientes', ClienteController::class);
     Route::resource('habitaciones', HabitacionController::class)
         ->parameters(['habitaciones' => 'habitacion']);
+    Route::patch('habitaciones/{habitacion}/limpiar', [HabitacionController::class, 'limpiar'])
+        ->name('habitaciones.limpiar');
+    Route::patch('habitaciones/{habitacion}/mantenimiento', [HabitacionController::class, 'mantenimiento'])
+        ->name('habitaciones.mantenimiento');
     Route::resource('servicios', ServicioController::class);
 
     Route::resource('reservaciones', ReservacionController::class)
@@ -47,4 +51,10 @@ Route::middleware('auth')->group(function () {
         ->name('facturas.anular');
     Route::get('reportes/facturacion', [ReporteController::class, 'facturacion'])
         ->name('reportes.facturacion');
+    Route::get('reportes/ocupacion', [ReporteController::class, 'ocupacion'])
+        ->name('reportes.ocupacion');
+    Route::get('reportes/servicios', [ReporteController::class, 'servicios'])
+        ->name('reportes.servicios');
+    Route::get('reportes/reservaciones-canal', [ReporteController::class, 'reservacionesPorCanal'])
+        ->name('reportes.reservaciones-canal');
 });
